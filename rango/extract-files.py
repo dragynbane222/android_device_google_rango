@@ -56,6 +56,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/etc/init/init.storage.rc',
     ) : blob_fixup()
         .regex_replace('ro.build.type=userdebug', 'ro.debuggable=1'),
+    'vendor/lib64/libgf_hal.so': blob_fixup()
+        .binary_regex_replace(
+            b'\x00\x7d\x80\x52\x49\x04\x00\x94\x74\x05\x00\x94\x00\x02\x00\x34',
+            b'\x00\x7d\x80\x52\x49\x04\x00\x94\xe0\x03\x1f\x2a\x00\x02\x00\x34',
+        ),
     'vendor/lib64/libspeechenhancer.so': blob_fixup()
         .clear_symbol_version('AHardwareBuffer_allocate')
         .clear_symbol_version('AHardwareBuffer_describe')
